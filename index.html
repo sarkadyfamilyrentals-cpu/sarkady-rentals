@@ -585,18 +585,20 @@ var CONFIG = {
     var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
     function clearTimer() { if (timer) clearTimeout(timer); }
+    /* Apps Script redirects the POST and the browser cannot read
+       the final response as JSON, so use no-cors and treat a
+       fetch that completes without a network error as success.
+       The mailto fallback is kept only for a real network or
+       timeout failure, when fetch throws. */
     return fetch(String(CONFIG.appsScriptUrl).trim(), {
       method: "POST",
+      mode: "no-cors",
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
-    }).then(function (response) {
+    }).then(function () {
       clearTimer();
-      if (!response.ok) throw new Error("Apps Script responded " + response.status);
-      return response.json();
-    }).then(function (data) {
-      if (!data || data.ok !== true) throw new Error("Apps Script did not confirm sending");
-      return data;
+      return { ok: true, ref: payload.ref, photosAttached: payload.photos ? payload.photos.length : 0 };
     }, function (err) {
       clearTimer();
       throw err;
