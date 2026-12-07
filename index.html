@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Sarkady Rentals — maintenance requests, rental applications, and rent payments." />
+<link rel="icon" href="data:," />
+<title>Sarkady Rentals — Maintenance, Applications &amp; Payments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f7f6;
+    --surface:#ffffff;
+    --surface-2:#eef4f2;
+    --navy:#0f2a3d;
+    --navy-2:#1a3d57;
+    --ink:#162b3a;
+    --muted:#546a78;
+    --teal:#0e7c7b;
+    --teal-dark:#095f5e;
+    --teal-soft:#e3f1ef;
+    --border:#d9e4e0;
+    --border-strong:#b9cdc7;
+    --amber-bg:#fff6e8;
+    --amber-border:#e8a33d;
+    --amber-ink:#7a4a00;
+    --red:#b42318;
+    --red-bg:#fef3f2;
+    --green:#067647;
+    --green-bg:#ecfdf3;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 10px 30px rgba(15,42,61,.08), 0 2px 6px rgba(15,42,61,.05);
+    --shadow-sm:0 2px 10px rgba(15,42,61,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{color:var(--navy);line-height:1.15;margin:0}
+  h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+  p{margin:0}
+  a{color:var(--teal-dark);font-weight:700}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header.site{
+    background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;
+    box-shadow:0 4px 18px rgba(15,42,61,.25);
+  }
+  .header-inner{display:flex;align-items:center;gap:16px;padding:16px 0 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;min-height:48px}
+  .mark{
+    width:48px;height:48px;border-radius:13px;background:var(--teal);color:#fff;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.02em;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);
+  }
+  .brand-name{font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;line-height:1.05;color:#fff}
+  .brand-sub{font-size:13px;color:#bcd3d9;font-weight:600;letter-spacing:.02em}
+  .header-contact{margin-left:auto;text-align:right;font-size:14px;color:#d7e6ea}
+  .header-contact a{color:#fff}
+  .header-contact .hc-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fb3bd;font-weight:800}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{margin-top:14px}
+  .tablist{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:6px;border-radius:14px 14px 0 0}
+  .tab{
+    flex:1;border:0;background:transparent;color:#cfe0e5;cursor:pointer;
+    padding:12px 10px;border-radius:10px;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .tab svg{width:19px;height:19px;flex:none}
+  .tab:hover{background:rgba(255,255,255,.14);color:#fff}
+  .tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+  .tab .tab-sub{display:block;font-size:11.5px;font-weight:600;color:inherit;opacity:.75}
+  .tab-text{text-align:left;line-height:1.2}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:34px 0 6px}
+  .hero h1{font-size:clamp(28px,4.4vw,40px);max-width:22ch}
+  .hero p.lede{margin-top:10px;color:var(--muted);font-size:17px;max-width:62ch}
+  .status-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+    padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--navy);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.ok{background:var(--green)} .dot.todo{background:var(--amber-border)}
+
+  /* ---------- Panels & cards ---------- */
+  main{padding-bottom:56px}
+  .panel{padding:22px 0 8px}
+  .panel[hidden]{display:none}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px;
+  }
+  .card + .card{margin-top:20px}
+  .card h2{font-size:25px}
+  .card .intro{color:var(--muted);margin-top:8px;max-width:66ch}
+  .section-title{font-size:17px;font-weight:800;color:var(--navy);margin:26px 0 4px;padding-top:20px;border-top:1px solid var(--border)}
+  .section-title:first-of-type{border-top:0;padding-top:0;margin-top:22px}
+  .section-note{font-size:14px;color:var(--muted)}
+
+  /* Emergency banner */
+  .emergency{
+    display:flex;gap:16px;align-items:flex-start;background:var(--amber-bg);
+    border:1.5px solid var(--amber-border);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px;
+  }
+  .emergency .e-icon{
+    width:44px;height:44px;flex:none;border-radius:12px;background:#f59e0b;color:#fff;
+    display:grid;place-items:center;
+  }
+  .emergency h2{font-family:"Manrope",sans-serif;font-size:18px;color:var(--amber-ink)}
+  .emergency p{color:#5c3d05;font-size:15px;margin-top:4px}
+  .emergency .e-phone{font-size:22px;font-weight:800;color:var(--navy);text-decoration:none;display:inline-block;margin-top:6px}
+  .emergency .e-phone:hover{text-decoration:underline}
+
+  /* ---------- Forms ---------- */
+  form{margin-top:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  label{font-weight:700;font-size:14.5px;color:var(--navy)}
+  label .req{color:var(--red)}
+  label .opt{color:var(--muted);font-weight:600;font-size:13px}
+  .hint{font-size:13px;color:var(--muted)}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],input[type="file"],select,textarea{
+    width:100%;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);
+    padding:11px 13px;background:#fff;min-height:48px;
+  }
+  textarea{min-height:120px;resize:vertical}
+  input:hover,select:hover,textarea:hover{border-color:var(--teal)}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px solid rgba(14,124,123,.25);outline-offset:0}
+  [aria-invalid="true"]{border-color:var(--red) !important}
+  .error{font-size:13.5px;color:var(--red);font-weight:600;display:none}
+  .error.show{display:block}
+  fieldset{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin:0}
+  legend{font-weight:700;font-size:14.5px;color:var(--navy);padding:0 6px}
+  .radio-row{display:flex;flex-wrap:wrap;gap:10px}
+  .radio-chip{
+    display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--border-strong);
+    border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px;background:#fff;
+  }
+  .radio-chip:hover{border-color:var(--teal)}
+  .radio-chip:has(input:checked){border-color:var(--teal);background:var(--teal-soft);color:var(--navy)}
+  .radio-chip input{width:18px;height:18px;accent-color:var(--teal)}
+  .check-row{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px}
+  .check-row input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+  .check-row label{font-weight:600;font-size:15px}
+  .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .thumbs figure{margin:0;width:86px}
+  .thumbs img{width:86px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block}
+  .thumbs figcaption{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+  .btn{
+    border:0;cursor:pointer;border-radius:12px;padding:13px 24px;font-weight:800;font-size:16px;
+    display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:50px;text-decoration:none;
+    transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(14,124,123,.28)}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-primary:disabled{background:#9db8b4;cursor:not-allowed;box-shadow:none}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border-strong)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .form-note{font-size:13.5px;color:var(--muted)}
+
+  /* Result boxes */
+  .result{border-radius:var(--radius);padding:22px;margin-top:22px;display:none}
+  .result.show{display:block}
+  .result.success{background:var(--green-bg);border:1.5px solid #6ce9a6}
+  .result.warn{background:var(--amber-bg);border:1.5px solid var(--amber-border)}
+  .result h3{font-size:19px;margin-bottom:6px}
+  .result p{font-size:15px}
+  .ref{
+    display:inline-block;font-weight:800;background:#fff;border:1.5px dashed var(--teal);
+    color:var(--navy);border-radius:10px;padding:8px 14px;margin:10px 0;font-size:17px;letter-spacing:.02em;
+  }
+  .result dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:12px 0;font-size:14.5px}
+  .result dt{font-weight:700;color:var(--navy)} .result dd{margin:0;word-break:break-word}
+  .summary-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;margin-top:16px}
+  .summary-box dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;font-size:15px}
+  .summary-box dt{font-weight:700;color:var(--navy)} .summary-box dd{margin:0}
+  .summary-total{border-top:1.5px solid var(--border-strong);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-size:18px;font-weight:800;color:var(--navy)}
+
+  .qr-banner{
+    background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:20px;
+  }
+  .qr-banner h2{font-family:"Manrope",sans-serif;font-size:18px;color:var(--navy)}
+  .qr-banner p{color:var(--ink);font-size:15px;margin-top:5px}
+  .venmo-box{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:24px 20px;text-align:center;margin-top:16px;background:#fbfdfd}
+  .qr-frame{
+    width:232px;height:232px;max-width:100%;margin:14px auto;padding:12px;background:#fff;
+    border:1.5px solid var(--border-strong);border-radius:16px;display:grid;place-items:center;
+  }
+  .qr-frame img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
+  .qr-handle{font-size:21px;font-weight:800;color:var(--navy);margin-top:2px}
+  .qr-handle a{color:var(--navy);text-decoration:none}
+  .qr-handle a:hover{text-decoration:underline}
+  .qr-amount{font-size:22px;font-weight:800;color:var(--navy)}
+  .qr-note{
+    display:inline-block;background:#fff;border:1.5px dashed var(--teal);color:var(--navy);
+    border-radius:10px;padding:8px 14px;margin-top:10px;font-size:14.5px;font-weight:700;max-width:100%;word-break:break-word;
+  }
+  .steps{display:flex;gap:0;margin:4px 0 20px;flex-wrap:wrap}
+  .step{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--border-strong);display:grid;place-items:center;font-size:13px;flex:none}
+  .step.on{color:var(--navy)} .step.on .n{background:var(--teal);border-color:var(--teal);color:#fff}
+  .step-sep{width:26px;height:1.5px;background:var(--border-strong);margin:0 10px;align-self:center}
+
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--navy);color:#d7e6ea;margin-top:48px}
+  .footer-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;padding:36px 0 10px}
+  footer.site h2,footer.site h3{color:#fff;font-family:"Manrope",sans-serif}
+  footer.site h3{font-size:16px;margin-bottom:10px}
+  footer.site p,footer.site li{font-size:14.5px}
+  footer.site a{color:#7fd1cf}
+  .privacy{font-size:13.5px;color:#b9cfd6}
+  .privacy p{margin-bottom:9px}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding:16px 0 26px;font-size:13px;color:#9db8c2;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .card{padding:22px 18px}
+    .header-contact{display:none}
+    .tab{flex-direction:column;gap:3px;font-size:13.5px;padding:10px 4px}
+    .tab .tab-sub{display:none}
+    .tab-text{text-align:center}
+    .result dl,.summary-box dl{grid-template-columns:1fr}
+    .result dt{margin-top:8px}
+    .footer-grid{grid-template-columns:1fr}
+    .emergency{flex-direction:column}
+    .actions .btn{width:100%}
+    .step-sep{width:12px;margin:0 6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="header-inner">
+      <a class="brand" href="#maintenance" aria-label="Sarkady Rentals — home">
+        <span class="mark" aria-hidden="true">SR</span>
+        <span>
+          <span class="brand-name">Sarkady Rentals</span><br />
+          <span class="brand-sub">Property management, done right</span>
+        </span>
+      </a>
+      <div class="header-contact">
+        <span class="hc-label">Office</span>
+        <a href="tel:+18013191191">(801) 319-1191</a> · <a href="mailto:sarkadyfamilyrentals@gmail.com">sarkadyfamilyrentals@gmail.com</a>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <div class="tablist" role="tablist" aria-label="Sarkady Rentals services">
+        <button class="tab" role="tab" id="tab-maintenance" aria-selected="true" aria-controls="panel-maintenance" data-tab="maintenance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+          <span class="tab-text">Maintenance<span class="tab-sub">Request a repair</span></span>
+        </button>
+        <button class="tab" role="tab" id="tab-application" aria-selected="false" aria-controls="panel-application" data-tab="application" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          <span class="tab-text">Applications<span class="tab-sub">Apply to rent</span></span>
+        </button>
+        <button class="tab" role="tab" id="tab-payments" aria-selected="false" aria-controls="panel-payments" data-tab="payments" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span class="tab-text">Payments<span class="tab-sub">Pay rent &amp; fees</span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Everything for your home, in one place.</h1>
+    <p class="lede">Current tenants can request maintenance, prospective tenants can apply, and rent and fees can be reviewed for payment — all from this page. Pick a tab above to get started.</p>
+    <div class="status-row" aria-label="Service status">
+      <span class="pill"><span class="dot ok" aria-hidden="true"></span> Forms &amp; validation — live now</span>
+      <span class="pill" id="emailStatusPill"><span class="dot ok" id="emailStatusDot" aria-hidden="true"></span> <span id="emailStatusText">Email delivery — via Google Apps Script (Gmail)</span></span>
+      <span class="pill"><span class="dot ok" aria-hidden="true"></span> Pay rent — scan the Venmo QR code in Payments</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= MAINTENANCE ================= -->
+    <section class="panel" id="panel-maintenance" role="tabpanel" aria-labelledby="tab-maintenance" tabindex="0">
+      <div class="emergency" role="alert">
+        <span class="e-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <div>
+          <h2>Emergency? Call — don’t use this form.</h2>
+          <p>For flooding, no heat in freezing weather, gas smells, sparking, or anything unsafe, call the 24-hour emergency maintenance line now:</p>
+          <!-- OWNER: change this number in the CONFIG object in the script at the bottom of this file. -->
+          <a class="e-phone" id="emergencyPhone" href="tel:+18013191191">(801) 319-1191</a>
+          <p>This form is <strong>not monitored continuously</strong> and should never be used for immediate emergencies. If anyone is in danger, call 911 first.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Request maintenance</h2>
+        <p class="intro">Tell us what’s wrong and how to reach you. When you submit, you’ll get a reference number on screen. Keep it — you’ll need it if you call about the request.</p>
+
+        <form id="maintForm" novalidate>
+          <h3 class="section-title">Your contact details</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="m-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="m-name" name="name" autocomplete="name" required />
+              <p class="error" id="err-m-name"></p>
+            </div>
+            <div class="field">
+              <label for="m-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="m-phone" name="phone" autocomplete="tel" required />
+              <p class="error" id="err-m-phone"></p>
+            </div>
+            <div class="field full">
+              <label for="m-email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="m-email" name="email" autocomplete="email" required />
+              <p class="error" id="err-m-email"></p>
+            </div>
+          </div>
+
+          <h3 class="section-title">Property</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="m-address">Property address <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="m-address" name="address" autocomplete="street-address" required />
+              <p class="error" id="err-m-address"></p>
+            </div>
+            <div class="field">
+              <label for="m-unit">Unit number <span class="opt">(if applicable)</span></label>
+              <input type="text" id="m-unit" name="unit" autocomplete="off" />
+            </div>
+          </div>
+
+          <h3 class="section-title">The issue</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="m-category">Issue category <span class="req" aria-hidden="true">*</span></label>
+              <select id="m-category" name="category" required>
+                <option value="">Choose a category…</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Heating/AC</option>
+                <option>Appliances</option>
+                <option>Other</option>
+              </select>
+              <p class="error" id="err-m-category"></p>
+            </div>
+            <div class="field">
+              <label for="m-urgency">Urgency <span class="req" aria-hidden="true">*</span></label>
+              <select id="m-urgency" name="urgency" required>
+                <option value="">Choose urgency…</option>
+                <option>Routine</option>
+                <option>Urgent</option>
+                <option>Emergency</option>
+              </select>
+              <p class="hint">“Emergency” here still means use the phone number above for anything unsafe or actively damaging the home.</p>
+              <p class="error" id="err-m-urgency"></p>
+            </div>
+            <div class="field full">
+              <label for="m-desc">Description of the issue <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="m-desc" name="description" required aria-describedby="m-desc-hint"></textarea>
+              <p class="hint" id="m-desc-hint">Where is it, when did it start, and what have you already tried? At least 20 characters helps us send the right person.</p>
+              <p class="error" id="err-m-desc"></p>
+            </div>
+            <div class="field full">
+              <label for="m-photos">Photos <span class="opt">(optional — JPG, PNG, or WebP, up to 5 MB each, max 4)</span></label>
+              <input type="file" id="m-photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple />
+              <p class="hint">Photos are uploaded with your request and attached to the email sent to the office.</p>
+              <div class="thumbs" id="m-thumbs" aria-live="polite"></div>
+              <p class="error" id="err-m-photos"></p>
+            </div>
+          </div>
+
+          <h3 class="section-title">Access &amp; contact preference</h3>
+          <div class="grid">
+            <fieldset class="field">
+              <legend>Permission to enter the unit if you’re not home <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-row" role="radiogroup" aria-label="Permission to enter">
+                <label class="radio-chip"><input type="radio" name="m-enter" value="Yes" /> Yes, you may enter</label>
+                <label class="radio-chip"><input type="radio" name="m-enter" value="No" /> No, schedule with me</label>
+              </div>
+              <p class="error" id="err-m-enter"></p>
+            </fieldset>
+            <div class="field">
+              <label for="m-contact">Preferred contact method <span class="req" aria-hidden="true">*</span></label>
+              <select id="m-contact" name="contactMethod" required>
+                <option value="">Choose one…</option>
+                <option>Phone call</option>
+                <option>Text message</option>
+                <option>Email</option>
+              </select>
+              <p class="error" id="err-m-contact"></p>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="m-hp" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="m-submit">Submit maintenance request</button>
+            <span class="form-note">Fields marked * are required. Nothing you type is stored in your browser.</span>
+          </div>
+        </form>
+
+        <div class="result" id="m-result" tabindex="-1" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= APPLICATION ================= -->
+    <section class="panel" id="panel-application" role="tabpanel" aria-labelledby="tab-application" tabindex="0" hidden>
+      <div class="card">
+        <h2>Rental application</h2>
+        <p class="intro">This is the first step only. It does <strong>not</strong> ask for a Social Security number, bank details, ID documents, or background-check information — those, if needed, come later through a separate secure process. Submitting an application does not mean you are approved, and no background check is run from this form.</p>
+
+        <form id="appForm" novalidate>
+          <h3 class="section-title">Applicant</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="a-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="a-name" name="name" autocomplete="name" required />
+              <p class="error" id="err-a-name"></p>
+            </div>
+            <div class="field">
+              <label for="a-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="a-phone" name="phone" autocomplete="tel" required />
+              <p class="error" id="err-a-phone"></p>
+            </div>
+            <div class="field full">
+              <label for="a-email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="a-email" name="email" autocomplete="email" required />
+              <p class="error" id="err-a-email"></p>
+            </div>
+            <div class="field full">
+              <label for="a-current">Current address <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="a-current" name="currentAddress" autocomplete="street-address" required />
+              <p class="error" id="err-a-current"></p>
+            </div>
+          </div>
+
+          <h3 class="section-title">The home you want</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="a-property">Property or unit applying for <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="a-property" name="property" required placeholder="e.g. 123 Main St, Unit 4" />
+              <p class="error" id="err-a-property"></p>
+            </div>
+            <div class="field">
+              <label for="a-movein">Desired move-in date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="a-movein" name="moveIn" required />
+              <p class="error" id="err-a-movein"></p>
+            </div>
+            <div class="field">
+              <label for="a-occupants">Number of occupants <span class="req" aria-hidden="true">*</span></label>
+              <input type="number" id="a-occupants" name="occupants" min="1" max="20" step="1" required />
+              <p class="error" id="err-a-occupants"></p>
+            </div>
+            <div class="field">
+              <label for="a-pets">Pets <span class="opt">(if any)</span></label>
+              <input type="text" id="a-pets" name="pets" placeholder="e.g. One small dog, 12 lbs — or “None”" />
+            </div>
+          </div>
+
+          <h3 class="section-title">Employment &amp; income</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="a-employer">Employer name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="a-employer" name="employer" autocomplete="organization" required />
+              <p class="error" id="err-a-employer"></p>
+            </div>
+            <div class="field">
+              <label for="a-income">Approximate monthly income (USD) <span class="req" aria-hidden="true">*</span></label>
+              <input type="number" id="a-income" name="income" min="0" step="50" inputmode="decimal" required placeholder="e.g. 4500" />
+              <p class="error" id="err-a-income"></p>
+            </div>
+            <div class="field full">
+              <label for="a-comments">Additional comments <span class="opt">(optional)</span></label>
+              <textarea id="a-comments" name="comments" style="min-height:90px"></textarea>
+            </div>
+          </div>
+
+          <h3 class="section-title">Consent</h3>
+          <div class="check-row">
+            <input type="checkbox" id="a-consent" required />
+            <label for="a-consent">I have read the <a href="#privacy">privacy notice</a> and I consent to Sarkady Rentals receiving and reviewing the information in this application. I understand submission is not an approval.</label>
+          </div>
+          <p class="error" id="err-a-consent"></p>
+
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="a-hp" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="a-submit">Submit application</button>
+            <span class="form-note">Fields marked * are required. Nothing you type is stored in your browser.</span>
+          </div>
+        </form>
+
+        <div class="result" id="a-result" tabindex="-1" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= PAYMENTS ================= -->
+    <section class="panel" id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" tabindex="0" hidden>
+      <div class="qr-banner">
+        <h2>Pay with Venmo — just scan the QR code</h2>
+        <p>No account setup or card entry on this site. Fill in your payment details below, review them, then scan the QR code with your phone to open Venmo and send the payment there.</p>
+      </div>
+
+      <div class="card">
+        <h2>Pay rent &amp; fees</h2>
+        <p class="intro">Enter your details and review the summary, then scan the Venmo QR code in step 3. Payment happens in the Venmo app on your phone — this page never charges you and never asks for a Venmo password or bank login.</p>
+
+        <div class="steps" aria-label="Payment progress">
+          <span class="step on" id="step-1"><span class="n">1</span> Details</span>
+          <span class="step-sep" aria-hidden="true"></span>
+          <span class="step" id="step-2"><span class="n">2</span> Review</span>
+          <span class="step-sep" aria-hidden="true"></span>
+          <span class="step" id="step-3"><span class="n">3</span> Scan QR code</span>
+        </div>
+
+        <form id="payForm" novalidate>
+          <div id="pay-step-details">
+            <div class="grid">
+              <div class="field">
+                <label for="p-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="p-name" name="name" autocomplete="name" required />
+                <p class="error" id="err-p-name"></p>
+              </div>
+              <div class="field">
+                <label for="p-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="p-email" name="email" autocomplete="email" required />
+                <p class="error" id="err-p-email"></p>
+              </div>
+              <div class="field">
+                <label for="p-address">Property address <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="p-address" name="address" autocomplete="street-address" required />
+                <p class="error" id="err-p-address"></p>
+              </div>
+              <div class="field">
+                <label for="p-unit">Unit number <span class="opt">(if applicable)</span></label>
+                <input type="text" id="p-unit" name="unit" />
+              </div>
+              <div class="field">
+                <label for="p-purpose">Payment purpose <span class="req" aria-hidden="true">*</span></label>
+                <select id="p-purpose" name="purpose" required>
+                  <option value="">Choose a purpose…</option>
+                  <option>Rent</option>
+                  <option>Deposit</option>
+                  <option>Application Fee</option>
+                  <option>Other</option>
+                </select>
+                <p class="error" id="err-p-purpose"></p>
+              </div>
+              <div class="field">
+                <label for="p-amount">Amount (USD) <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="p-amount" name="amount" min="1" max="25000" step="0.01" inputmode="decimal" required placeholder="e.g. 1250.00" />
+                <p class="hint">Enter the amount from your lease or invoice. You’ll enter this same amount in Venmo after scanning the QR code, so double-check it here first.</p>
+                <p class="error" id="err-p-amount"></p>
+              </div>
+              <div class="field full">
+                <label for="p-note">Payment note <span class="opt">(optional)</span></label>
+                <input type="text" id="p-note" name="note" placeholder="e.g. November rent" />
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="p-hp" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="p-review-btn">Review payment</button>
+              <span class="form-note">You’ll confirm everything on the next step before anything else happens.</span>
+            </div>
+          </div>
+
+          <div id="pay-step-review" hidden>
+            <h3 class="section-title" style="margin-top:8px">Order summary — please confirm</h3>
+            <div class="summary-box" id="p-summary" aria-live="polite"></div>
+            <div class="venmo-box">
+              <p style="font-weight:800;color:var(--navy);margin-bottom:6px">Step 3 — Scan to pay in Venmo</p>
+              <p style="color:var(--muted);font-size:14.5px;max-width:54ch;margin:0 auto">Open your phone camera or the Venmo app and scan this code. It opens <strong>@Bob-Sarkady</strong> in Venmo — enter the amount below and add the payment note so we can match your payment.</p>
+              <div class="qr-frame" id="qr-frame">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC" alt="Venmo QR code for @Bob-Sarkady (venmo.com/u/Bob-Sarkady) — scan to pay Sarkady Rentals rent" />
+              </div>
+              <p class="qr-handle"><a href="https://venmo.com/u/Bob-Sarkady" target="_blank" rel="noopener">@Bob-Sarkady</a></p>
+              <p style="color:var(--muted);font-size:13.5px;margin-top:2px">On a computer instead? Tap the handle to open the Venmo profile.</p>
+              <p class="qr-amount" id="qr-amount" style="margin-top:14px"></p>
+              <p style="color:var(--muted);font-size:14px;margin-top:4px">Add this note in Venmo before you send:</p>
+              <span class="qr-note" id="qr-note"></span>
+              <p style="color:var(--muted);font-size:13px;margin-top:14px">Your payment is complete only when Venmo confirms it in the app. Keep the Venmo confirmation as your receipt, and never enter a Venmo password or bank login on this site.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="p-back-btn">← Back to details</button>
+              <span class="form-note">Nothing is charged on this page. Scanning the code opens Venmo, where you review and send the payment yourself.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="result" id="p-result" tabindex="-1" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site" id="privacy">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Sarkady Rentals</h3>
+        <p>Office phone: <a href="tel:+18013191191">(801) 319-1191</a><br />
+        Emergency maintenance (24 hr): <a href="tel:+18013191191">(801) 319-1191</a><br />
+        Email: <a href="mailto:sarkadyfamilyrentals@gmail.com">sarkadyfamilyrentals@gmail.com</a></p>
+      </div>
+      <div class="privacy">
+        <h3>Privacy notice</h3>
+        <p><strong style="color:#fff">What we collect.</strong> When you submit a maintenance request or rental application, we collect the information you enter on that form — your name, contact details, property address, and the details of your request or application. If you add photos to a maintenance request, they are uploaded with your request and attached to the email sent to our office.</p>
+        <p><strong style="color:#fff">How we use it.</strong> We use this information only to respond to your maintenance request, review your application, communicate with you about it, and keep records of work and applications for the property. We do not sell your information.</p>
+        <p><strong style="color:#fff">Payments.</strong> Rent and fees are paid in the Venmo app after scanning the QR code on the Payments tab. Payment happens entirely inside Venmo — we never see or store your Venmo password or bank credentials.</p>
+        <p><strong style="color:#fff">Your choices.</strong> To ask what information we hold about you, or to request a correction or deletion, contact us at <a href="mailto:sarkadyfamilyrentals@gmail.com">sarkadyfamilyrentals@gmail.com</a> or <a href="tel:+18013191191">(801) 319-1191</a>.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sarkady Rentals. All rights reserved.</span>
+      <span>Maintenance · Applications · Payments</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   OWNER CONFIG — edit these values, then republish.
+   No secrets belong here. Automatic email goes through the
+   Google Apps Script web app at appsScriptUrl below.
+   Payments need no keys at all — just your Venmo QR image.
+   ============================================================ */
+var CONFIG = {
+  companyName: "Sarkady Rentals",
+  officePhoneDisplay: "(801) 319-1191",
+  officePhoneHref: "tel:+18013191191",
+  officeEmail: "sarkadyfamilyrentals@gmail.com",
+  emergencyPhoneDisplay: "(801) 319-1191",
+  emergencyPhoneHref: "tel:+18013191191",
+  /* Google Apps Script web app that sends form email via Gmail.
+     While empty, both forms use the mailto fallback. */
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwl_MzEHMEnTi71JZbtxr0ns2vNaFL3T8FKiLwgGED1-jG6Mj8IMHoG3m5ClwXz2Mue/exec",
+  /* Venmo QR code — no API, no keys. The QR image at this path
+     encodes venmoUrl and is shown in the Payments tab with the
+     handle printed underneath it. */
+  venmoHandle: "@Bob-Sarkady",
+  venmoUrl: "https://venmo.com/u/Bob-Sarkady",
+  venmoQrImage: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC",
+  venmoQrAlt: "Venmo QR code for @Bob-Sarkady — scan to pay Sarkady Rentals rent"
+};
+
+(function () {
+  "use strict";
+
+  /* Apply config-driven contact details */
+  var ep = document.getElementById("emergencyPhone");
+  if (ep) { ep.textContent = CONFIG.emergencyPhoneDisplay; ep.setAttribute("href", CONFIG.emergencyPhoneHref); }
+
+  /* ---------------- Google Apps Script email ----------------
+     When CONFIG.appsScriptUrl is set (the deployed Web app /exec
+     URL), both forms POST their details as
+     JSON to that Apps Script web app, which sends email via
+     Gmail to sarkadyfamilyrentals@gmail.com plus a confirmation
+     to the tenant/applicant, and replies { ok: true, ref }.
+     Content-Type is text/plain so the browser sends a simple
+     request with no CORS preflight, which Apps Script requires.
+     While the URL is empty — or if the call fails for any
+     reason — the forms keep the amber mailto fallback and never
+     claim the email was sent. */
+  function appsScriptConfigured() {
+    return !!(CONFIG.appsScriptUrl && String(CONFIG.appsScriptUrl).trim());
+  }
+  if (appsScriptConfigured()) {
+    var emailDot = document.getElementById("emailStatusDot");
+    var emailText = document.getElementById("emailStatusText");
+    if (emailDot) emailDot.className = "dot ok";
+    if (emailText) emailText.textContent = "Email delivery — via Google Apps Script (Gmail)";
+  }
+  function sendViaAppsScript(payload) {
+    var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
+    function clearTimer() { if (timer) clearTimeout(timer); }
+    return fetch(String(CONFIG.appsScriptUrl).trim(), {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      clearTimer();
+      if (!response.ok) throw new Error("Apps Script responded " + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (!data || data.ok !== true) throw new Error("Apps Script did not confirm sending");
+      return data;
+    }, function (err) {
+      clearTimer();
+      throw err;
+    });
+  }
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = {};
+  tabs.forEach(function (t) { panels[t.getAttribute("data-tab")] = document.getElementById(t.getAttribute("aria-controls")); });
+
+  function selectTab(tab, focusPanel) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[t.getAttribute("data-tab")].hidden = !on;
+    });
+    if (focusPanel) panels[tab.getAttribute("data-tab")].focus({ preventScroll: true });
+    try { history.replaceState(null, "", "#" + tab.getAttribute("data-tab")); } catch (e) {}
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") j = 0;
+      if (e.key === "End") j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); selectTab(tabs[j], false); tabs[j].focus(); }
+    });
+  });
+  var hash = (location.hash || "").replace("#", "");
+  if (panels[hash]) selectTab(document.querySelector('[data-tab="' + hash + '"]'), false);
+
+  /* ---------------- Validation helpers ---------------- */
+  function setErr(input, errId, msg) {
+    var el = document.getElementById(errId);
+    if (!el) return !msg;
+    if (msg) { el.textContent = msg; el.classList.add("show"); if (input) input.setAttribute("aria-invalid", "true"); return false; }
+    el.textContent = ""; el.classList.remove("show"); if (input) input.removeAttribute("aria-invalid"); return true;
+  }
+  function val(id) { var n = document.getElementById(id); return n ? n.value.trim() : ""; }
+  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
+  function isPhone(s) { return s.replace(/\D/g, "").length >= 10; }
+  function money(n) { return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function makeRef(prefix) {
+    var d = new Date();
+    var ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var rand = Math.random().toString(36).slice(2, 7).toUpperCase();
+    return prefix + "-" + ymd + "-" + rand;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function focusFirstError(form) {
+    var bad = form.querySelector('[aria-invalid="true"]');
+    if (bad) bad.focus();
+  }
+
+  /* Live-clear errors as the user fixes them */
+  document.querySelectorAll("input, select, textarea").forEach(function (n) {
+    n.addEventListener("input", function () { n.removeAttribute("aria-invalid"); });
+  });
+
+  /* ---------------- Photo preview + checks ---------------- */
+  var photoInput = document.getElementById("m-photos");
+  var photoFiles = [];
+  photoInput.addEventListener("change", function () {
+    var box = document.getElementById("m-thumbs");
+    box.innerHTML = ""; photoFiles = [];
+    var files = Array.prototype.slice.call(photoInput.files || []);
+    var msg = "";
+    if (files.length > 4) msg = "Please attach no more than 4 photos.";
+    files.slice(0, 4).forEach(function (f) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { msg = "“" + f.name + "” is not a JPG, PNG, or WebP image."; return; }
+      if (f.size > 5 * 1024 * 1024) { msg = "“" + f.name + "” is larger than 5 MB."; return; }
+      photoFiles.push(f);
+      var fig = document.createElement("figure");
+      var img = document.createElement("img");
+      img.alt = "Preview of " + f.name;
+      img.src = URL.createObjectURL(f);
+      var cap = document.createElement("figcaption");
+      cap.textContent = f.name;
+      fig.appendChild(img); fig.appendChild(cap); box.appendChild(fig);
+    });
+    setErr(photoInput, "err-m-photos", msg);
+  });
+
+  /* Read a chosen photo as base64 (no data: prefix) so it can be
+     included in the Apps Script payload and attached to the
+     office email. Rejects if the file cannot be read, which sends
+     the form to the mailto fallback instead. */
+  function readPhotoAsBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = String(reader.result || "");
+        var comma = result.indexOf(",");
+        if (comma === -1) { reject(new Error("Could not read photo " + file.name)); return; }
+        resolve({ name: file.name, type: file.type, data: result.slice(comma + 1) });
+      };
+      reader.onerror = function () { reject(reader.error || new Error("Could not read photo " + file.name)); };
+      reader.onabort = function () { reject(new Error("Reading photo " + file.name + " was aborted")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------------- Maintenance submit ---------------- */
+  document.getElementById("maintForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target;
+    if (val("m-hp")) return; /* honeypot: silently stop bots */
+    var ok = true;
+    ok = setErr(document.getElementById("m-name"), "err-m-name", val("m-name") ? "" : "Please enter your full name.") && ok;
+    ok = setErr(document.getElementById("m-email"), "err-m-email", isEmail(val("m-email")) ? "" : "Please enter a valid email address.") && ok;
+    ok = setErr(document.getElementById("m-phone"), "err-m-phone", isPhone(val("m-phone")) ? "" : "Please enter a phone number with at least 10 digits.") && ok;
+    ok = setErr(document.getElementById("m-address"), "err-m-address", val("m-address") ? "" : "Please enter the property address.") && ok;
+    ok = setErr(document.getElementById("m-category"), "err-m-category", val("m-category") ? "" : "Please choose an issue category.") && ok;
+    ok = setErr(document.getElementById("m-urgency"), "err-m-urgency", val("m-urgency") ? "" : "Please choose how urgent this is.") && ok;
+    ok = setErr(document.getElementById("m-desc"), "err-m-desc", val("m-desc").length >= 20 ? "" : "Please describe the issue in at least 20 characters.") && ok;
+    var enter = form.querySelector('input[name="m-enter"]:checked');
+    ok = setErr(null, "err-m-enter", enter ? "" : "Please tell us whether we may enter if you’re not home.") && ok;
+    ok = setErr(document.getElementById("m-contact"), "err-m-contact", val("m-contact") ? "" : "Please choose a preferred contact method.") && ok;
+    if (!ok) { focusFirstError(form); return; }
+
+    var ref = makeRef("SR-M");
+    var prop = val("m-address") + (val("m-unit") ? ", Unit " + val("m-unit") : "");
+    var subject = "Maintenance Request — " + prop + " — " + val("m-urgency");
+    var body = [
+      "Reference: " + ref, "Name: " + val("m-name"), "Email: " + val("m-email"), "Phone: " + val("m-phone"),
+      "Property: " + prop, "Category: " + val("m-category"), "Urgency: " + val("m-urgency"),
+      "Permission to enter: " + enter.value, "Preferred contact: " + val("m-contact"), "",
+      "Description:", val("m-desc"),
+      photoFiles.length ? ("\nPhotos noted (not attached via this fallback): " + photoFiles.map(function (f) { return f.name; }).join(", ")) : ""
+    ].join("\n");
+    var mailto = "mailto:" + CONFIG.officeEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    var r = document.getElementById("m-result");
+    function bindAgain() {
+      document.getElementById("m-again").addEventListener("click", function () {
+        form.reset(); document.getElementById("m-thumbs").innerHTML = ""; photoFiles = [];
+        r.className = "result"; r.innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    function showMailtoFallback() {
+      r.className = "result show warn";
+      r.innerHTML =
+        "<h3>Request recorded on this page — one more step to send it</h3>" +
+        "<p>Your reference number is:</p><span class='ref'>" + esc(ref) + "</span>" +
+        "<p>The email service could not be reached, so <strong>your request has not been emailed yet</strong>. Use the button below to send it from your own email app right now — it opens addressed to the office with every detail filled in.</p>" +
+        "<dl><dt>Property</dt><dd>" + esc(prop) + "</dd><dt>Category</dt><dd>" + esc(val("m-category")) + "</dd><dt>Urgency</dt><dd>" + esc(val("m-urgency")) + "</dd><dt>Contact via</dt><dd>" + esc(val("m-contact")) + "</dd></dl>" +
+        "<div class='actions' style='margin-top:14px'><a class='btn btn-primary' href='" + mailto + "'>Email this request to the office</a>" +
+        "<button type='button' class='btn btn-ghost' id='m-again'>Start a new request</button></div>";
+      r.focus(); r.scrollIntoView({ behavior: "smooth", block: "center" });
+      bindAgain();
+    }
+    function showSuccess(serverRef, photosAttached) {
+      var attached = Number(photosAttached);
+      r.className = "result show success";
+      r.innerHTML =
+        "<h3>Maintenance request sent</h3>" +
+        "<p>Your request was sent to Sarkady Rentals, and a confirmation email was sent to " + esc(val("m-email")) + ". Your reference number is:</p><span class='ref'>" + esc(serverRef) + "</span>" +
+        (attached > 0 ? "<p>Photos attached: " + esc(String(attached)) + "</p>" : "") +
+        "<dl><dt>Property</dt><dd>" + esc(prop) + "</dd><dt>Category</dt><dd>" + esc(val("m-category")) + "</dd><dt>Urgency</dt><dd>" + esc(val("m-urgency")) + "</dd><dt>Contact via</dt><dd>" + esc(val("m-contact")) + "</dd></dl>" +
+        "<div class='actions' style='margin-top:14px'>" +
+        "<button type='button' class='btn btn-ghost' id='m-again'>Start a new request</button></div>";
+      r.focus(); r.scrollIntoView({ behavior: "smooth", block: "center" });
+      bindAgain();
+    }
+
+    if (!appsScriptConfigured()) { showMailtoFallback(); return; }
+    var submitBtn = document.getElementById("m-submit");
+    var submitLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    Promise.all(photoFiles.map(readPhotoAsBase64)).then(function (photos) {
+      return sendViaAppsScript({
+        type: "maintenance",
+        ref: ref,
+        name: val("m-name"),
+        email: val("m-email"),
+        phone: val("m-phone"),
+        property: val("m-address"),
+        unit: val("m-unit"),
+        category: val("m-category"),
+        urgency: val("m-urgency"),
+        description: val("m-desc"),
+        permissionToEnter: enter.value,
+        preferredContact: val("m-contact"),
+        photoNames: photoFiles.map(function (f) { return f.name; }),
+        photos: photos
+      });
+    }).then(function (data) {
+      showSuccess(data.ref || ref, data.photosAttached);
+    }, function () {
+      showMailtoFallback();
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    });
+  });
+
+  /* ---------------- Application submit ---------------- */
+  var moveIn = document.getElementById("a-movein");
+  moveIn.min = new Date().toISOString().split("T")[0];
+  document.getElementById("appForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target;
+    if (val("a-hp")) return;
+    var ok = true;
+    ok = setErr(document.getElementById("a-name"), "err-a-name", val("a-name") ? "" : "Please enter your full name.") && ok;
+    ok = setErr(document.getElementById("a-email"), "err-a-email", isEmail(val("a-email")) ? "" : "Please enter a valid email address.") && ok;
+    ok = setErr(document.getElementById("a-phone"), "err-a-phone", isPhone(val("a-phone")) ? "" : "Please enter a phone number with at least 10 digits.") && ok;
+    ok = setErr(document.getElementById("a-current"), "err-a-current", val("a-current") ? "" : "Please enter your current address.") && ok;
+    ok = setErr(document.getElementById("a-property"), "err-a-property", val("a-property") ? "" : "Please enter the property or unit you’re applying for.") && ok;
+    var mv = val("a-movein");
+    ok = setErr(moveIn, "err-a-movein", mv && mv >= moveIn.min ? "" : "Please choose a move-in date that isn’t in the past.") && ok;
+    var occ = Number(val("a-occupants"));
+    ok = setErr(document.getElementById("a-occupants"), "err-a-occupants", occ >= 1 && occ <= 20 ? "" : "Please enter the number of occupants (1–20).") && ok;
+    ok = setErr(document.getElementById("a-employer"), "err-a-employer", val("a-employer") ? "" : "Please enter your employer’s name.") && ok;
+    var inc = Number(val("a-income"));
+    ok = setErr(document.getElementById("a-income"), "err-a-income", val("a-income") !== "" && inc >= 0 ? "" : "Please enter your approximate monthly income.") && ok;
+    var consent = document.getElementById("a-consent");
+    ok = setErr(consent, "err-a-consent", consent.checked ? "" : "Please check the box to acknowledge the privacy notice and consent to submit.") && ok;
+    if (!ok) { focusFirstError(form); return; }
+
+    var ref = makeRef("SR-A");
+    var subject = "Rental Application — " + val("a-name") + " — " + val("a-property");
+    var body = [
+      "Reference: " + ref, "Applicant: " + val("a-name"), "Email: " + val("a-email"), "Phone: " + val("a-phone"),
+      "Current address: " + val("a-current"), "Applying for: " + val("a-property"), "Desired move-in: " + mv,
+      "Occupants: " + occ, "Pets: " + (val("a-pets") || "None listed"), "Employer: " + val("a-employer"),
+      "Approx. monthly income: " + money(inc), "", "Comments:", val("a-comments") || "(none)"
+    ].join("\n");
+    var mailto = "mailto:" + CONFIG.officeEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    var r = document.getElementById("a-result");
+    function bindAgain() {
+      document.getElementById("a-again").addEventListener("click", function () {
+        form.reset(); r.className = "result"; r.innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    function showMailtoFallback() {
+      r.className = "result show warn";
+      r.innerHTML =
+        "<h3>Application recorded on this page — one more step to send it</h3>" +
+        "<p>Your reference number is:</p><span class='ref'>" + esc(ref) + "</span>" +
+        "<p>The email service could not be reached, so <strong>your application has not been emailed yet</strong>. Use the button below to send it from your own email app now. Submission is not an approval, and no background check has been run.</p>" +
+        "<dl><dt>Applying for</dt><dd>" + esc(val("a-property")) + "</dd><dt>Move-in</dt><dd>" + esc(mv) + "</dd><dt>Occupants</dt><dd>" + esc(String(occ)) + "</dd></dl>" +
+        "<div class='actions' style='margin-top:14px'><a class='btn btn-primary' href='" + mailto + "'>Email this application to the office</a>" +
+        "<button type='button' class='btn btn-ghost' id='a-again'>Start a new application</button></div>";
+      r.focus(); r.scrollIntoView({ behavior: "smooth", block: "center" });
+      bindAgain();
+    }
+    function showSuccess(serverRef) {
+      r.className = "result show success";
+      r.innerHTML =
+        "<h3>Application sent</h3>" +
+        "<p>Your application was sent to Sarkady Rentals, and a confirmation email was sent to " + esc(val("a-email")) + ". Your reference number is:</p><span class='ref'>" + esc(serverRef) + "</span>" +
+        "<p>Submission is not an approval, and no background check has been run.</p>" +
+        "<dl><dt>Applying for</dt><dd>" + esc(val("a-property")) + "</dd><dt>Move-in</dt><dd>" + esc(mv) + "</dd><dt>Occupants</dt><dd>" + esc(String(occ)) + "</dd></dl>" +
+        "<div class='actions' style='margin-top:14px'>" +
+        "<button type='button' class='btn btn-ghost' id='a-again'>Start a new application</button></div>";
+      r.focus(); r.scrollIntoView({ behavior: "smooth", block: "center" });
+      bindAgain();
+    }
+
+    if (!appsScriptConfigured()) { showMailtoFallback(); return; }
+    var submitBtn = document.getElementById("a-submit");
+    var submitLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    sendViaAppsScript({
+      type: "application",
+      ref: ref,
+      name: val("a-name"),
+      email: val("a-email"),
+      phone: val("a-phone"),
+      currentAddress: val("a-current"),
+      property: val("a-property"),
+      moveIn: mv,
+      occupants: occ,
+      pets: val("a-pets"),
+      employer: val("a-employer"),
+      income: inc,
+      comments: val("a-comments")
+    }).then(function (data) {
+      showSuccess(data.ref || ref);
+    }, function () {
+      showMailtoFallback();
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    });
+  });
+
+  /* ---------------- Payments: details -> review ---------------- */
+  var payData = null;
+  document.getElementById("p-review-btn").addEventListener("click", function () {
+    var form = document.getElementById("payForm");
+    if (val("p-hp")) return;
+    var ok = true;
+    ok = setErr(document.getElementById("p-name"), "err-p-name", val("p-name") ? "" : "Please enter your full name.") && ok;
+    ok = setErr(document.getElementById("p-email"), "err-p-email", isEmail(val("p-email")) ? "" : "Please enter a valid email address.") && ok;
+    ok = setErr(document.getElementById("p-address"), "err-p-address", val("p-address") ? "" : "Please enter the property address.") && ok;
+    ok = setErr(document.getElementById("p-purpose"), "err-p-purpose", val("p-purpose") ? "" : "Please choose what this payment is for.") && ok;
+    var amt = Number(val("p-amount"));
+    ok = setErr(document.getElementById("p-amount"), "err-p-amount",
+      val("p-amount") !== "" && amt > 0 && amt <= 25000 ? "" : "Please enter an amount between $1 and $25,000.") && ok;
+    if (!ok) { focusFirstError(form); return; }
+
+    payData = {
+      name: val("p-name"), email: val("p-email"),
+      property: val("p-address") + (val("p-unit") ? ", Unit " + val("p-unit") : ""),
+      purpose: val("p-purpose"), amount: amt, note: val("p-note")
+    };
+    document.getElementById("p-summary").innerHTML =
+      "<dl><dt>Name</dt><dd>" + esc(payData.name) + "</dd>" +
+      "<dt>Email</dt><dd>" + esc(payData.email) + "</dd>" +
+      "<dt>Property</dt><dd>" + esc(payData.property) + "</dd>" +
+      "<dt>Purpose</dt><dd>" + esc(payData.purpose) + "</dd>" +
+      (payData.note ? "<dt>Note</dt><dd>" + esc(payData.note) + "</dd>" : "") + "</dl>" +
+      "<div class='summary-total'><span>Total to pay in Venmo</span><span>" + money(payData.amount) + "</span></div>";
+    document.getElementById("qr-amount").textContent = money(payData.amount) + " — " + payData.purpose;
+    document.getElementById("qr-note").textContent =
+      payData.property + " — " + payData.purpose + (payData.note ? " — " + payData.note : "") + " (" + payData.name + ")";
+    document.getElementById("pay-step-details").hidden = true;
+    document.getElementById("pay-step-review").hidden = false;
+    document.getElementById("step-1").classList.remove("on");
+    document.getElementById("step-2").classList.add("on");
+    document.getElementById("step-3").classList.add("on");
+    document.getElementById("pay-step-review").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("p-back-btn").addEventListener("click", function () {
+    document.getElementById("pay-step-review").hidden = true;
+    document.getElementById("pay-step-details").hidden = false;
+    document.getElementById("step-1").classList.add("on");
+    document.getElementById("step-2").classList.remove("on");
+    document.getElementById("step-3").classList.remove("on");
+  });
+  /* Venmo QR code: no API and no loader needed — the Payments tab
+     shows data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC directly. That image encodes
+     https://venmo.com/u/Bob-Sarkady (@Bob-Sarkady). */
+})();
+</script>
+</body>
+</html>
