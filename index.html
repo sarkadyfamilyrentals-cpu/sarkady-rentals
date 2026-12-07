@@ -181,10 +181,6 @@
   }
   .result dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:12px 0;font-size:14.5px}
   .result dt{font-weight:700;color:var(--navy)} .result dd{margin:0;word-break:break-word}
-  .summary-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;margin-top:16px}
-  .summary-box dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;font-size:15px}
-  .summary-box dt{font-weight:700;color:var(--navy)} .summary-box dd{margin:0}
-  .summary-total{border-top:1.5px solid var(--border-strong);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-size:18px;font-weight:800;color:var(--navy)}
 
   .qr-banner{
     background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:var(--radius);
@@ -201,16 +197,6 @@
   .qr-handle{font-size:21px;font-weight:800;color:var(--navy);margin-top:2px}
   .qr-handle a{color:var(--navy);text-decoration:none}
   .qr-handle a:hover{text-decoration:underline}
-  .qr-amount{font-size:22px;font-weight:800;color:var(--navy)}
-  .qr-note{
-    display:inline-block;background:#fff;border:1.5px dashed var(--teal);color:var(--navy);
-    border-radius:10px;padding:8px 14px;margin-top:10px;font-size:14.5px;font-weight:700;max-width:100%;word-break:break-word;
-  }
-  .steps{display:flex;gap:0;margin:4px 0 20px;flex-wrap:wrap}
-  .step{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
-  .step .n{width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--border-strong);display:grid;place-items:center;font-size:13px;flex:none}
-  .step.on{color:var(--navy)} .step.on .n{background:var(--teal);border-color:var(--teal);color:#fff}
-  .step-sep{width:26px;height:1.5px;background:var(--border-strong);margin:0 10px;align-self:center}
 
 
   /* ---------- Footer ---------- */
@@ -231,12 +217,11 @@
     .tab{flex-direction:column;gap:3px;font-size:13.5px;padding:10px 4px}
     .tab .tab-sub{display:none}
     .tab-text{text-align:center}
-    .result dl,.summary-box dl{grid-template-columns:1fr}
+    .result dl{grid-template-columns:1fr}
     .result dt{margin-top:8px}
     .footer-grid{grid-template-columns:1fr}
     .emergency{flex-direction:column}
     .actions .btn{width:100%}
-    .step-sep{width:12px;margin:0 6px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -503,96 +488,23 @@
     <section class="panel" id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" tabindex="0" hidden>
       <div class="qr-banner">
         <h2>Pay with Venmo — just scan the QR code</h2>
-        <p>No account setup or card entry on this site. Fill in your payment details below, review them, then scan the QR code with your phone to open Venmo and send the payment there.</p>
+        <p>No account setup or card entry on this site. Scan the QR code below with your phone to open Venmo and send the payment there.</p>
       </div>
 
       <div class="card">
         <h2>Pay rent &amp; fees</h2>
-        <p class="intro">Enter your details and review the summary, then scan the Venmo QR code in step 3. Payment happens in the Venmo app on your phone — this page never charges you and never asks for a Venmo password or bank login.</p>
+        <p class="intro">Scan the Venmo QR code below to pay rent and fees. Payment happens in the Venmo app on your phone — this page never charges you and never asks for a Venmo password or bank login.</p>
 
-        <div class="steps" aria-label="Payment progress">
-          <span class="step on" id="step-1"><span class="n">1</span> Details</span>
-          <span class="step-sep" aria-hidden="true"></span>
-          <span class="step" id="step-2"><span class="n">2</span> Review</span>
-          <span class="step-sep" aria-hidden="true"></span>
-          <span class="step" id="step-3"><span class="n">3</span> Scan QR code</span>
+        <div class="venmo-box">
+          <p style="font-weight:800;color:var(--navy);margin-bottom:6px">Scan to pay in Venmo</p>
+          <p style="color:var(--muted);font-size:14.5px;max-width:54ch;margin:0 auto">Open your phone camera or the Venmo app and scan this code. It opens <strong>@Bob-Sarkady</strong> in Venmo — enter the amount you owe and add a note with your name, property address, and what the payment is for so we can match your payment.</p>
+          <div class="qr-frame" id="qr-frame">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC" alt="Venmo QR code for @Bob-Sarkady (venmo.com/u/Bob-Sarkady) — scan to pay Sarkady Rentals rent" />
+          </div>
+          <p class="qr-handle"><a href="https://venmo.com/u/Bob-Sarkady" target="_blank" rel="noopener">@Bob-Sarkady</a></p>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:2px">On a computer instead? Tap the handle to open the Venmo profile.</p>
+          <p style="color:var(--muted);font-size:13px;margin-top:14px">Your payment is complete only when Venmo confirms it in the app. Keep the Venmo confirmation as your receipt, and never enter a Venmo password or bank login on this site.</p>
         </div>
-
-        <form id="payForm" novalidate>
-          <div id="pay-step-details">
-            <div class="grid">
-              <div class="field">
-                <label for="p-name">Full name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="p-name" name="name" autocomplete="name" required />
-                <p class="error" id="err-p-name"></p>
-              </div>
-              <div class="field">
-                <label for="p-email">Email address <span class="req" aria-hidden="true">*</span></label>
-                <input type="email" id="p-email" name="email" autocomplete="email" required />
-                <p class="error" id="err-p-email"></p>
-              </div>
-              <div class="field">
-                <label for="p-address">Property address <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="p-address" name="address" autocomplete="street-address" required />
-                <p class="error" id="err-p-address"></p>
-              </div>
-              <div class="field">
-                <label for="p-unit">Unit number <span class="opt">(if applicable)</span></label>
-                <input type="text" id="p-unit" name="unit" />
-              </div>
-              <div class="field">
-                <label for="p-purpose">Payment purpose <span class="req" aria-hidden="true">*</span></label>
-                <select id="p-purpose" name="purpose" required>
-                  <option value="">Choose a purpose…</option>
-                  <option>Rent</option>
-                  <option>Deposit</option>
-                  <option>Application Fee</option>
-                  <option>Other</option>
-                </select>
-                <p class="error" id="err-p-purpose"></p>
-              </div>
-              <div class="field">
-                <label for="p-amount">Amount (USD) <span class="req" aria-hidden="true">*</span></label>
-                <input type="number" id="p-amount" name="amount" min="1" max="25000" step="0.01" inputmode="decimal" required placeholder="e.g. 1250.00" />
-                <p class="hint">Enter the amount from your lease or invoice. You’ll enter this same amount in Venmo after scanning the QR code, so double-check it here first.</p>
-                <p class="error" id="err-p-amount"></p>
-              </div>
-              <div class="field full">
-                <label for="p-note">Payment note <span class="opt">(optional)</span></label>
-                <input type="text" id="p-note" name="note" placeholder="e.g. November rent" />
-              </div>
-            </div>
-            <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="p-hp" tabindex="-1" autocomplete="off" /></label></div>
-            <div class="actions">
-              <button type="button" class="btn btn-primary" id="p-review-btn">Review payment</button>
-              <span class="form-note">You’ll confirm everything on the next step before anything else happens.</span>
-            </div>
-          </div>
-
-          <div id="pay-step-review" hidden>
-            <h3 class="section-title" style="margin-top:8px">Order summary — please confirm</h3>
-            <div class="summary-box" id="p-summary" aria-live="polite"></div>
-            <div class="venmo-box">
-              <p style="font-weight:800;color:var(--navy);margin-bottom:6px">Step 3 — Scan to pay in Venmo</p>
-              <p style="color:var(--muted);font-size:14.5px;max-width:54ch;margin:0 auto">Open your phone camera or the Venmo app and scan this code. It opens <strong>@Bob-Sarkady</strong> in Venmo — enter the amount below and add the payment note so we can match your payment.</p>
-              <div class="qr-frame" id="qr-frame">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC" alt="Venmo QR code for @Bob-Sarkady (venmo.com/u/Bob-Sarkady) — scan to pay Sarkady Rentals rent" />
-              </div>
-              <p class="qr-handle"><a href="https://venmo.com/u/Bob-Sarkady" target="_blank" rel="noopener">@Bob-Sarkady</a></p>
-              <p style="color:var(--muted);font-size:13.5px;margin-top:2px">On a computer instead? Tap the handle to open the Venmo profile.</p>
-              <p class="qr-amount" id="qr-amount" style="margin-top:14px"></p>
-              <p style="color:var(--muted);font-size:14px;margin-top:4px">Add this note in Venmo before you send:</p>
-              <span class="qr-note" id="qr-note"></span>
-              <p style="color:var(--muted);font-size:13px;margin-top:14px">Your payment is complete only when Venmo confirms it in the app. Keep the Venmo confirmation as your receipt, and never enter a Venmo password or bank login on this site.</p>
-            </div>
-            <div class="actions">
-              <button type="button" class="btn btn-ghost" id="p-back-btn">← Back to details</button>
-              <span class="form-note">Nothing is charged on this page. Scanning the code opens Venmo, where you review and send the payment yourself.</span>
-            </div>
-          </div>
-        </form>
-
-        <div class="result" id="p-result" tabindex="-1" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -984,50 +896,6 @@ var CONFIG = {
     });
   });
 
-  /* ---------------- Payments: details -> review ---------------- */
-  var payData = null;
-  document.getElementById("p-review-btn").addEventListener("click", function () {
-    var form = document.getElementById("payForm");
-    if (val("p-hp")) return;
-    var ok = true;
-    ok = setErr(document.getElementById("p-name"), "err-p-name", val("p-name") ? "" : "Please enter your full name.") && ok;
-    ok = setErr(document.getElementById("p-email"), "err-p-email", isEmail(val("p-email")) ? "" : "Please enter a valid email address.") && ok;
-    ok = setErr(document.getElementById("p-address"), "err-p-address", val("p-address") ? "" : "Please enter the property address.") && ok;
-    ok = setErr(document.getElementById("p-purpose"), "err-p-purpose", val("p-purpose") ? "" : "Please choose what this payment is for.") && ok;
-    var amt = Number(val("p-amount"));
-    ok = setErr(document.getElementById("p-amount"), "err-p-amount",
-      val("p-amount") !== "" && amt > 0 && amt <= 25000 ? "" : "Please enter an amount between $1 and $25,000.") && ok;
-    if (!ok) { focusFirstError(form); return; }
-
-    payData = {
-      name: val("p-name"), email: val("p-email"),
-      property: val("p-address") + (val("p-unit") ? ", Unit " + val("p-unit") : ""),
-      purpose: val("p-purpose"), amount: amt, note: val("p-note")
-    };
-    document.getElementById("p-summary").innerHTML =
-      "<dl><dt>Name</dt><dd>" + esc(payData.name) + "</dd>" +
-      "<dt>Email</dt><dd>" + esc(payData.email) + "</dd>" +
-      "<dt>Property</dt><dd>" + esc(payData.property) + "</dd>" +
-      "<dt>Purpose</dt><dd>" + esc(payData.purpose) + "</dd>" +
-      (payData.note ? "<dt>Note</dt><dd>" + esc(payData.note) + "</dd>" : "") + "</dl>" +
-      "<div class='summary-total'><span>Total to pay in Venmo</span><span>" + money(payData.amount) + "</span></div>";
-    document.getElementById("qr-amount").textContent = money(payData.amount) + " — " + payData.purpose;
-    document.getElementById("qr-note").textContent =
-      payData.property + " — " + payData.purpose + (payData.note ? " — " + payData.note : "") + " (" + payData.name + ")";
-    document.getElementById("pay-step-details").hidden = true;
-    document.getElementById("pay-step-review").hidden = false;
-    document.getElementById("step-1").classList.remove("on");
-    document.getElementById("step-2").classList.add("on");
-    document.getElementById("step-3").classList.add("on");
-    document.getElementById("pay-step-review").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  document.getElementById("p-back-btn").addEventListener("click", function () {
-    document.getElementById("pay-step-review").hidden = true;
-    document.getElementById("pay-step-details").hidden = false;
-    document.getElementById("step-1").classList.add("on");
-    document.getElementById("step-2").classList.remove("on");
-    document.getElementById("step-3").classList.remove("on");
-  });
   /* Venmo QR code: no API and no loader needed — the Payments tab
      shows data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUPKj3////dvzrRAAACiElEQVR42u3dTU7DMBAG0BEXyP1v6RsECVV17Bm7IFEJkecFIrR+Czafxj+TON84WtDpdDqdTqfT6XQ6nU6n0+l0Op1Op9PpdPp/1GMex+Vr0b/y9dg/3U37iHcOOp1Op9P/mj7k6nGN3MdjG7/XHrnaw7WeJlfpdDqdLlef1ecxPvY6dMjV5TS5SqfT6XS5WgbklKFxTVO5SqfT6XT6z+rVRdbKVTqdTqfTX+dqFbN9a7Xac7W/SqfT6XR6mavTmIrW5Y88Ta7S6XQ6/fa5+vpOTlzzNx8FzjP83+l0Op1+41ydjvjm88DXaS9v3MhVOp1Op98+V6ujwD1I63NLUX8gV+l0Op1+51ztj9WRpV7NXvM3tmvDcpVOp9PpcrWO1CpD9w0O5SqdTqfT752rx2YxuIdrytC2uq0jV+l0Op1+31ytDgCnsnS4YlP9Ta7S6XQ6Xa7Oq7/nqlPwoleEc0t0Op1Op3+7Xp0aAk9AbsMvV+l0Op0uV4u3w13H9DrWqTY91at0Op1Opy8WfqPuEFEXsn2a/VU6nU6ny9WxXo2xhVIvVdu1ck27qmEdmE6n0+n0qNsAt7rBYbpsc6Z7NvoY0ul0Ol2ujqVqFZ9VgZoo+6t0Op1Ol6ubkXpFxPO33SVWuUqn0+l09eo8jtXbzJc7rfZX6XQ6nS5Xi0Q8iz6Gi6NNVU8JuUqn0+l0uVqu9Maq237bFrdylU6n0+lytXjhW36fzf60sHqVTqfT6XJ1navTwu9UvkZxAUe9SqfT6XS5Wu+v9kid4jNVqc09GzqdTqfTX54Hzhdb09vMq/JVrtLpdDr95rn6+6PR6XQ6nU6n0+l0Op1Op9PpdDqdTqfT6XT6/9E/AXWEGL62lYxLAAAAAElFTkSuQmCC directly. That image encodes
      https://venmo.com/u/Bob-Sarkady (@Bob-Sarkady). */
